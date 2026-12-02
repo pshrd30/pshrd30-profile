@@ -29,10 +29,18 @@
   .search-box { flex:1 1 260px; display:flex; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:40px; padding:0 1.2rem; }
   .search-box i { color:#8a9bb5; margin-right:10px; }
   .search-box input { border:none; outline:none; background:transparent; width:100%; padding:.75rem 0; font-size:.95rem; }
-  .chips { display:flex; gap:.5rem; flex-wrap:wrap; }
-  .chip { border:1px solid var(--line); background:var(--card); color:var(--ink); padding:.5rem 1.1rem; border-radius:40px; font-size:.85rem; font-weight:600; cursor:pointer; transition:.15s; }
-  .chip:hover { border-color:#b9c9dc; }
-  .chip.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .filters { display:flex; gap:.5rem; flex-wrap:wrap; }
+  .fbtn { display:inline-flex; align-items:center; gap:.5rem; border:1px solid var(--line); background:var(--card); color:var(--ink); padding:.55rem 1rem; border-radius:40px; font-size:.86rem; font-weight:600; cursor:pointer; transition:.15s; box-shadow:0 1px 3px rgba(0,0,0,.03); }
+  .fbtn i:first-child { color:#2f6fa8; }
+  .fbtn .chev { font-size:.65rem; opacity:.55; }
+  .fbtn:hover { border-color:#9db6d3; transform:translateY(-1px); }
+  .fbtn.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .fbtn.on i:first-child { color:#9fd0ff; }
+  .active-filters { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem; }
+  .active-filters:empty { display:none; }
+  .af { background:#e7eef8; color:#1d3b5c; border-radius:30px; padding:.3rem .5rem .3rem .9rem; font-size:.8rem; font-weight:600; display:inline-flex; align-items:center; gap:.4rem; }
+  .af button { border:none; background:#c9d8ec; color:#1d3b5c; width:20px; height:20px; border-radius:50%; cursor:pointer; font-size:.8rem; line-height:1; }
+  .af.clear { background:transparent; color:#b33; padding:.3rem .6rem; cursor:pointer; border:none; }
   .count { background:var(--accent); color:#fff; padding:.5rem 1.2rem; border-radius:40px; font-weight:600; font-size:.88rem; white-space:nowrap; }
 
   /* grid */
@@ -65,6 +73,43 @@
   .wa i { color:#25D366; } .em i { color:#c71610; } .ph i { color:#1d7a9e; } .fb i { color:#1877f2; }
 
   .empty { grid-column:1/-1; text-align:center; color:var(--muted); padding:3rem 0; }
+
+  /* ---- polish ---- */
+  body { background: radial-gradient(1100px 500px at 5% -10%, #dfe9fb 0%, transparent 60%), radial-gradient(900px 400px at 100% 0%, #e4f2ec 0%, transparent 55%), var(--bg); background-attachment:fixed; }
+  .header { background:linear-gradient(135deg,#0b2b4a,#1f5385); color:#fff; border-radius:1.6rem; padding:1rem 1.8rem; box-shadow:0 14px 32px rgba(11,43,74,.25); }
+  .logos img { background:#fff; padding:4px; border-radius:10px; }
+  .logo-divider { background:rgba(255,255,255,.3); }
+  .batch-title .batch { color:#fff; font-size:1.8rem; }
+  .batch-title .sub { background:rgba(255,255,255,.16); color:#e6f0fb; }
+  .toolbar { position:sticky; top:8px; z-index:20; background:rgba(244,247,252,.88); backdrop-filter:blur(10px); padding:.6rem; border-radius:24px; box-shadow:0 4px 14px rgba(0,20,40,.05); }
+  .card { border-radius:24px; }
+  .card:hover { box-shadow:0 18px 34px rgba(0,30,60,.12); }
+  .photo { aspect-ratio:4/5; }
+  .photo img { object-position:50% 22%; }
+  .photo::after { content:''; position:absolute; inset:auto 0 0 0; height:30%; background:linear-gradient(transparent, rgba(0,0,0,.16)); pointer-events:none; }
+  .name-bn { font-size:1.15rem; }
+  .meta { background:#f6f9fd; border-radius:12px; padding:.4rem .5rem; margin-top:.5rem; }
+  .id { color:#7a8ea6; font-weight:500; }
+
+  /* filter popup */
+  .sheet-backdrop { position:fixed; inset:0; background:rgba(8,20,36,.55); display:none; align-items:center; justify-content:center; z-index:60; padding:1rem; backdrop-filter:blur(3px); }
+  .sheet-backdrop.open { display:flex; }
+  .sheet-box { background:#fff; width:min(580px,100%); max-height:80vh; border-radius:24px; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.3); animation:pop .18s ease; }
+  @keyframes pop { from { transform:translateY(14px); opacity:0; } to { transform:none; opacity:1; } }
+  .sheet-head { display:flex; align-items:center; justify-content:space-between; padding:1rem 1.3rem; border-bottom:1px solid var(--line); }
+  .sheet-head h3 { font-size:1.05rem; }
+  .sheet-close { border:none; background:#eef3f9; width:34px; height:34px; border-radius:50%; font-size:1.3rem; cursor:pointer; color:var(--ink); }
+  .sheet-body { padding:1rem 1.2rem 1.3rem; overflow:auto; display:flex; flex-wrap:wrap; gap:.6rem; }
+  .opt { border:1px solid var(--line); background:#f7f9fd; border-radius:14px; padding:.55rem .9rem; font-size:.9rem; font-weight:600; color:var(--ink); cursor:pointer; display:inline-flex; align-items:center; gap:.5rem; transition:.12s; }
+  .opt small { background:#dfe8f4; color:#2a4d6e; border-radius:20px; padding:0 .5rem; font-size:.72rem; }
+  .opt:hover { border-color:#8fb0d6; background:#eef4fc; }
+  .opt.sel { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .opt.sel small { background:rgba(255,255,255,.25); color:#fff; }
+  @media (max-width:640px) {
+    .sheet-backdrop { align-items:flex-end; padding:0; }
+    .sheet-box { border-radius:24px 24px 0 0; width:100%; max-height:75vh; }
+    .toolbar { top:4px; }
+  }
 
   /* lightbox */
   .lightbox { position:fixed; inset:0; background:rgba(5,15,28,.88); display:none; align-items:center; justify-content:center; flex-direction:column; gap:.8rem; z-index:50; padding:1rem; }
@@ -106,13 +151,25 @@
       <i class="fas fa-search"></i>
       <input id="searchInput" type="text" placeholder="নাম, আইডি, ডাকনাম, জেলা, রক্তের গ্রুপ...">
     </div>
-    <div class="chips" id="chips"></div>
+    <div class="filters">
+      <button class="fbtn" data-type="session"><i class="fas fa-calendar-alt"></i><span>সেশন</span><i class="fas fa-chevron-down chev"></i></button>
+      <button class="fbtn" data-type="blood"><i class="fas fa-tint"></i><span>রক্তের গ্রুপ</span><i class="fas fa-chevron-down chev"></i></button>
+      <button class="fbtn" data-type="district"><i class="fas fa-map-marker-alt"></i><span>জেলা</span><i class="fas fa-chevron-down chev"></i></button>
+    </div>
     <div class="count"><i class="fas fa-layer-group"></i> মোট: <span id="memberCount">0</span></div>
   </div>
 
+  <div class="active-filters" id="activeFilters"></div>
   <main id="memberGrid" class="grid"></main>
 
   <footer class="footer">PSHRD-30 · ZENITH · রাজশাহী বিশ্ববিদ্যালয়</footer>
+</div>
+
+<div class="sheet-backdrop" id="sheet">
+  <div class="sheet-box" role="dialog" aria-modal="true">
+    <div class="sheet-head"><h3 id="sheetTitle"></h3><button class="sheet-close" id="sheetClose" aria-label="বন্ধ করুন">&times;</button></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
 </div>
 
 <div class="lightbox" id="lightbox">
@@ -211,7 +268,28 @@ function fixFb(u) {
 const cleanComment = c => String(c || '').replace(/<br\s*\/?>/gi, ' · ');
 
 /* ============ RENDER ============ */
-let activeBatch = 'সব';
+/* জেলার নাম একরকম করা (বাংলা/ইংরেজি/বানান ভুল মিলিয়ে) */
+const DMAP = {
+  'magura':'Magura', 'bogura':'Bogura', 'বগুড়া':'Bogura', 'dhaka':'Dhaka', 'ঢাকা':'Dhaka',
+  'cumilla':'Cumilla', 'কুমিল্লা':'Cumilla', 'sirajgonj':'Sirajganj', 'sirajgang':'Sirajganj', 'sirajganj':'Sirajganj',
+  'chapai nawabganj':'Chapainawabganj', 'chapainawabgonj':'Chapainawabganj', 'chapainawabganj':'Chapainawabganj',
+  'mymensigh':'Mymensingh', 'mymensingh':'Mymensingh', 'kushtia':'Kushtia', 'rajshahi':'Rajshahi', 'রাজশাহী':'Rajshahi',
+  'ফেনী':'Feni', 'মেহেরপুর':'Meherpur', 'ঝিনাইদহ':'Jhenaidah', 'jhenaidah':'Jhenaidah', 'নাটোর':'Natore'
+};
+const titleCase = s => s.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+function normDistrict(d) {
+  const k = String(d || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  return DMAP[k] || titleCase(k);
+}
+members.forEach(m => { m._d = normDistrict(m.district); });
+
+/* ফিল্টারের ধরন */
+const filters = { session: '', blood: '', district: '' };
+const FILTER_META = {
+  session:  { label: 'সেশন',        get: m => m.batch, desc: true },
+  blood:    { label: 'রক্তের গ্রুপ', get: m => m.blood, order: ['A+','A-','B+','B-','AB+','AB-','O+','O-'] },
+  district: { label: 'জেলা',        get: m => m._d }
+};
 const grid = document.getElementById('memberGrid');
 
 function cardHTML(m, idx) {
@@ -223,7 +301,7 @@ function cardHTML(m, idx) {
   return `
   <article class="card">
     <div class="photo" data-idx="${idx}">
-      <img src="${esc(m.photo)}" alt="${esc(m.nameEn)}" loading="lazy">
+      <img src="${esc(m.photo)}" alt="${esc(m.nameEn)}" loading="lazy" style="object-position:${esc(m.focus || '50% 22%')}">
       <div class="fallback">${esc(m.nameBn.charAt(0))}</div>
       <span class="tag">${esc(m.batch)}</span>
       <span class="blood"><i class="fas fa-tint"></i> ${esc(m.blood)}</span>
@@ -234,7 +312,7 @@ function cardHTML(m, idx) {
       <div><span class="nick">${esc(m.nickBn)} (${esc(m.nickEn)})</span></div>
       <div class="meta">
         <div><i class="fas fa-school"></i>${esc(m.college)}</div>
-        <div><i class="fas fa-map-pin"></i>${esc(m.district)}</div>
+        <div><i class="fas fa-map-pin"></i>${esc(m._d)}</div>
       </div>
       <div class="id">ID: ${esc(m.id)}</div>
       ${cm ? `<div class="comment">💬 ${esc(cm)}</div>` : ''}
@@ -262,26 +340,61 @@ function render(list) {
 function applyFilters() {
   const q = document.getElementById('searchInput').value.toLowerCase().trim();
   const list = members.filter(m => {
-    if (activeBatch !== 'সব' && m.batch !== activeBatch) return false;
+    for (const t in filters) if (filters[t] && FILTER_META[t].get(m) !== filters[t]) return false;
     if (!q) return true;
-    return [m.nameBn, m.nameEn, m.nickBn, m.nickEn, m.id, m.district, m.blood, m.college]
+    return [m.nameBn, m.nameEn, m.nickBn, m.nickEn, m.id, m._d, m.district, m.blood, m.college]
       .some(v => String(v).toLowerCase().includes(q));
   });
   render(list);
+  updateFilterUI();
 }
 
-/* batch chips */
-const chipsBox = document.getElementById('chips');
-['সব', ...new Set(members.map(m => m.batch))].forEach(b => {
-  const btn = document.createElement('button');
-  btn.className = 'chip' + (b === activeBatch ? ' active' : '');
-  btn.textContent = b;
-  btn.onclick = () => {
-    activeBatch = b;
-    chipsBox.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === btn));
-    applyFilters();
-  };
-  chipsBox.appendChild(btn);
+function updateFilterUI() {
+  document.querySelectorAll('.fbtn').forEach(b => {
+    const t = b.dataset.type, meta = FILTER_META[t];
+    b.classList.toggle('on', !!filters[t]);
+    b.querySelector('span').textContent = filters[t] ? `${meta.label}: ${filters[t]}` : meta.label;
+  });
+  const parts = Object.keys(filters).filter(t => filters[t]).map(t =>
+    `<span class="af">${esc(FILTER_META[t].label)}: ${esc(filters[t])}<button data-clear="${t}" aria-label="মুছুন">&times;</button></span>`);
+  if (parts.length > 1) parts.push('<button class="af clear" data-clear="all">সব ফিল্টার মুছুন</button>');
+  document.getElementById('activeFilters').innerHTML = parts.join('');
+}
+
+/* ফিল্টার পপআপ */
+const sheet = document.getElementById('sheet');
+function openSheet(type) {
+  const meta = FILTER_META[type], counts = {};
+  members.forEach(m => { const v = meta.get(m); if (v) counts[v] = (counts[v] || 0) + 1; });
+  let keys = Object.keys(counts);
+  if (meta.order) keys.sort((a, b) => meta.order.indexOf(a) - meta.order.indexOf(b));
+  else if (meta.desc) keys.sort().reverse();
+  else keys.sort((a, b) => a.localeCompare(b));
+  document.getElementById('sheetTitle').textContent = meta.label + ' অনুযায়ী দেখুন';
+  document.getElementById('sheetBody').innerHTML =
+    `<button class="opt ${filters[type] ? '' : 'sel'}" data-type="${type}" data-v="">সব <small>${members.length}</small></button>` +
+    keys.map(k => `<button class="opt ${filters[type] === k ? 'sel' : ''}" data-type="${type}" data-v="${esc(k)}">${esc(k)} <small>${counts[k]}</small></button>`).join('');
+  sheet.classList.add('open');
+}
+const closeSheet = () => sheet.classList.remove('open');
+
+document.querySelectorAll('.fbtn').forEach(b => b.addEventListener('click', () => openSheet(b.dataset.type)));
+document.getElementById('sheetClose').addEventListener('click', closeSheet);
+sheet.addEventListener('click', e => {
+  if (e.target === sheet) return closeSheet();
+  const o = e.target.closest('.opt');
+  if (!o) return;
+  filters[o.dataset.type] = o.dataset.v;
+  closeSheet();
+  applyFilters();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+document.getElementById('activeFilters').addEventListener('click', e => {
+  const c = e.target.closest('[data-clear]');
+  if (!c) return;
+  if (c.dataset.clear === 'all') Object.keys(filters).forEach(t => filters[t] = '');
+  else filters[c.dataset.clear] = '';
+  applyFilters();
 });
 
 document.getElementById('searchInput').addEventListener('input', applyFilters);
@@ -297,7 +410,7 @@ grid.addEventListener('click', e => {
   lb.classList.add('open');
 });
 lb.addEventListener('click', e => { if (e.target !== document.getElementById('lbImg')) lb.classList.remove('open'); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { lb.classList.remove('open'); closeSheet(); } });
 
 applyFilters();
 </script>
